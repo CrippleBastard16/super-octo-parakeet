@@ -1,0 +1,608 @@
+<<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adventure for My Love</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif; /* CHANGED TO ARIAL */
+        }
+        
+        body {
+            background: #000000; /* CHANGED TO BLACK */
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* ADDED HEART BACKGROUND PATTERN */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(#ff0000 2px, transparent 2px),
+                radial-gradient(#ff0000 2px, transparent 2px);
+            background-size: 50px 50px;
+            background-position: 0 0, 25px 25px;
+            opacity: 0.3;
+            z-index: -1;
+        }
+        
+        .screen {
+            width: 100%;
+            max-width: 500px;
+            min-height: 80vh;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        h1 {
+            color: #ff6b8b;
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 0px rgba(255, 255, 255, 0.8);
+        }
+        
+        p {
+            color: #5a5a5a;
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+        
+        .warning-text {
+            color: #ff4444;
+            font-weight: bold;
+            font-size: 1.3rem;
+            margin: 15px 0;
+            padding: 15px;
+            background-color: #fff0f0;
+            border-radius: 10px;
+            border: 2px solid #ff4444;
+        }
+        
+        .decorations {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+        
+        .heart, .star {
+            position: absolute;
+            opacity: 0.7;
+            animation: float 6s infinite ease-in-out;
+        }
+        
+        .heart {
+            color: #ff6b8b;
+            font-size: 24px;
+        }
+        
+        .star {
+            color: #ffd166;
+            font-size: 20px;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+        
+        .btn {
+            background: linear-gradient(to right, #ff6b8b, #ff8e53);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 107, 139, 0.4);
+            transition: all 0.3s ease;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 107, 139, 0.6);
+        }
+        
+        .btn:active {
+            transform: translateY(1px);
+        }
+        
+        .game-container {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .game-area {
+            width: 100%;
+            height: 300px;
+            background-color: transparent;
+            border-radius: 15px;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 20px;
+            border: 3px solid #5a5a5a;
+        }
+
+        /* BACKGROUND STYLES */
+        .background-photo {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            background-size: cover;
+            background-position: center;
+            transition: opacity 0.5s ease-in-out;
+            border-radius: 15px;
+        }
+
+        .background-1 { background-image: url('https://files.catbox.moe/di8rxv.gif'); }
+        .background-2 { background-image: url('https://files.catbox.moe/i3z4ag.gif'); }
+        .background-3 { background-image: url('https://files.catbox.moe/dqxdq1.gif'); }
+        .background-4 { background-image: url('https://files.catbox.moe/9hzd5g.gif'); }
+
+        .mission-text {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 15px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            width: 100%;
+        }
+        
+        .gift-item {
+            display: flex;
+            align-items: center;
+            background-color: #ffebee;
+            padding: 10px 15px;
+            border-radius: 10px;
+            margin: 10px 0;
+            width: 100%;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .gift-icon {
+            width: 40px;
+            height: 40px;
+            background-color: #ff6b8b;
+            border-radius: 50%;
+            margin-right: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 20px;
+        }
+        
+        .gift-info {
+            text-align: left;
+            flex-grow: 1;
+        }
+        
+        .gift-title {
+            font-weight: bold;
+            color: #ff6b8b;
+        }
+        
+        .gift-location {
+            font-size: 0.9rem;
+            color: #5a5a5a;
+        }
+        
+        .gift-status {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: #e0e0e0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+        
+        .gift-found .gift-status {
+            background-color: #4caf50;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .action-btn {
+            padding: 12px 25px;
+            font-size: 1rem;
+        }
+        
+        .no-btn {
+            background: linear-gradient(to right, #b0b0b0, #808080);
+        }
+        
+        .music-control {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background-color: rgba(255, 255, 255, 0.8);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            z-index: 100;
+        }
+        
+        .completion-screen {
+            text-align: center;
+        }
+        
+        .completion-screen h1 {
+            color: #4caf50;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #ff6b8b;
+            opacity: 0.8;
+            animation: fall 5s linear infinite;
+        }
+        
+        @keyframes fall {
+            0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+        
+        /* Responsive adjustments for iPhone */
+        @media (max-width: 500px) {
+            .screen {
+                min-height: 90vh;
+                border-radius: 0;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            p {
+                font-size: 1rem;
+            }
+            
+            body::before {
+                opacity: 0.2; /* Even more subtle on mobile */
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Start Screen -->
+    <div class="screen" id="start-screen">
+        <div class="decorations" id="start-decorations"></div>
+        <h1>For My Love ❤️</h1>
+        <p>This is for you, my love. A little adventure to show how much you mean to me.</p>
+        <button class="btn" id="start-btn">Start Adventure</button>
+    </div>
+    
+    <!-- Warning Screen -->
+    <div class="screen hidden" id="warning-screen">
+        <div class="decorations" id="warning-decorations"></div>
+        <h1>⚠️ Important! ⚠️</h1>
+        <p>Before we begin your adventure...</p>
+        <div class="warning-text">
+            🎒 Make sure you're dressed up and ready to go outside!<br>
+            👟 Wear comfortable shoes for walking<br>
+            📱 Bring your phone with you<br>
+            🎁 Be prepared to find hidden treasures!
+        </div>
+        <div class="warning-text">
+            ❗ DO NOT press "Yes, I found it!" until you actually have the gift in your hands!
+        </div>
+        <p>This adventure will take you around your yard and home. Are you ready to begin?</p>
+        <button class="btn" id="ready-btn">I'm Ready! Let's Go! 🚀</button>
+    </div>
+    
+    <!-- Game Screen -->
+    <div class="screen hidden" id="game-screen">
+        <div class="music-control" id="music-toggle">
+            <span>🎵</span>
+        </div>
+        <div class="game-container">
+            <h1>Your Adventure</h1>
+            
+            <div class="game-area">
+                <!-- Only your GIF backgrounds will show here -->
+            </div>
+            
+            <div class="mission-text" id="mission-text">
+                <p>Your first mission is to find the gift hidden near the big tree in the yard!</p>
+            </div>
+            
+            <div class="gift-list" id="gift-list">
+                <!-- Gift items will be added here by JavaScript -->
+            </div>
+            
+            <div class="action-buttons hidden" id="action-buttons">
+                <button class="btn action-btn no-btn" id="no-btn">No, not yet</button>
+                <button class="btn action-btn" id="yes-btn">Yes, I found it!</button>
+            </div>
+            
+            <button class="btn hidden" id="next-btn">Next Destination</button>
+        </div>
+    </div>
+    
+    <!-- Completion Screen -->
+    <div class="screen hidden" id="completion-screen">
+        <div class="decorations" id="completion-decorations"></div>
+        <h1>Congratulations! 🎉</h1>
+        <p>You've collected all the gifts! You're the best adventurer and the love of my life!</p>
+        <p>I hope you enjoyed this little game as much as I enjoyed making it for you.</p>
+        <button class="btn" id="restart-btn">Play Again</button>
+    </div>
+    
+    <!-- Audio elements -->
+    <audio id="background-music" loop>
+        <source src="https://files.catbox.moe/3zvaoz.mp3" type="audio/mp3">
+    </audio>
+    <audio id="collect-sound">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-winning-chimes-2015.mp3" type="audio/mp3">
+    </audio>
+    <audio id="completion-sound">
+        <source src="https://files.catbox.moe/7ohzpg.mp3" type="audio/mp3">
+    </audio>
+    <audio id="yes-sound">
+        <source src="https://files.catbox.moe/a10rxh.mp3" type="audio/mp3">
+    </audio>
+
+    <script>
+        // Game data - customize this with your own gifts and locations
+        const gameData = {
+            gifts: [
+                { id: 1, name: "Gift #1", location: "under the big tree in the yard", found: false, background: 'background-1' },
+                { id: 2, name: "Gift #2", location: "by the garden bench", found: false, background: 'background-2' },
+                { id: 3, name: "Gift #3", location: "near the front door", found: false, background: 'background-3' },
+                { id: 4, name: "Special Surprise", location: "in the mailbox", found: false, background: 'background-4' }
+            ],
+            currentGiftIndex: 0,
+            musicPlaying: false
+        };
+
+        // DOM elements
+        const startScreen = document.getElementById('start-screen');
+        const warningScreen = document.getElementById('warning-screen');
+        const gameScreen = document.getElementById('game-screen');
+        const completionScreen = document.getElementById('completion-screen');
+        const startBtn = document.getElementById('start-btn');
+        const readyBtn = document.getElementById('ready-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const yesBtn = document.getElementById('yes-btn');
+        const noBtn = document.getElementById('no-btn');
+        const restartBtn = document.getElementById('restart-btn');
+        const missionText = document.getElementById('mission-text');
+        const giftList = document.getElementById('gift-list');
+        const actionButtons = document.getElementById('action-buttons');
+        const musicToggle = document.getElementById('music-toggle');
+        const backgroundMusic = document.getElementById('background-music');
+        const collectSound = document.getElementById('collect-sound');
+        const completionSound = document.getElementById('completion-sound');
+        const yesSound = document.getElementById('yes-sound');
+
+        // Create decorative elements
+        function createDecorations(container, count, type) {
+            for (let i = 0; i < count; i++) {
+                const element = document.createElement('div');
+                element.className = type;
+                element.innerHTML = type === 'heart' ? '❤️' : '⭐';
+                element.style.left = `${Math.random() * 100}%`;
+                element.style.top = `${Math.random() * 100}%`;
+                element.style.animationDelay = `${Math.random() * 5}s`;
+                container.appendChild(element);
+            }
+        }
+
+        // Create confetti for completion screen
+        function createConfetti(container, count) {
+            for (let i = 0; i < count; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = `${Math.random() * 100}%`;
+                confetti.style.backgroundColor = `hsl(${Math.random() * 360}, 100%, 65%)`;
+                confetti.style.animationDelay = `${Math.random() * 5}s`;
+                container.appendChild(confetti);
+            }
+        }
+
+        // Initialize decorations
+        createDecorations(document.getElementById('start-decorations'), 15, 'heart');
+        createDecorations(document.getElementById('start-decorations'), 10, 'star');
+        createDecorations(document.getElementById('warning-decorations'), 20, 'heart');
+        createDecorations(document.getElementById('warning-decorations'), 15, 'star');
+        createDecorations(document.getElementById('completion-decorations'), 20, 'heart');
+        createDecorations(document.getElementById('completion-decorations'), 15, 'star');
+        createConfetti(document.getElementById('completion-decorations'), 50);
+
+        // Add this function to update background
+        function updateBackground() {
+            const gameArea = document.querySelector('.game-area');
+            
+            // Remove existing backgrounds
+            document.querySelectorAll('.background-photo').forEach(bg => bg.remove());
+            
+            // Add new background
+            const currentGift = gameData.gifts[gameData.currentGiftIndex];
+            const background = document.createElement('div');
+            background.className = `background-photo ${currentGift.background}`;
+            gameArea.appendChild(background);
+        }
+
+        // Render gift list
+        function renderGiftList() {
+            giftList.innerHTML = '';
+            gameData.gifts.forEach(gift => {
+                const giftElement = document.createElement('div');
+                giftElement.className = `gift-item ${gift.found ? 'gift-found' : ''}`;
+                giftElement.innerHTML = `
+                    <div class="gift-icon">🎁</div>
+                    <div class="gift-info">
+                        <div class="gift-title">${gift.name}</div>
+                        <div class="gift-location">Location: ${gift.location}</div>
+                    </div>
+                    <div class="gift-status">${gift.found ? '✓' : '?'}</div>
+                `;
+                giftList.appendChild(giftElement);
+            });
+        }
+
+        // Update mission text
+        function updateMissionText() {
+            const currentGift = gameData.gifts[gameData.currentGiftIndex];
+            missionText.innerHTML = `<p>Your mission is to find <strong>${currentGift.name}</strong> ${currentGift.location}!</p>`;
+        }
+
+        // Show action buttons
+        function showActionButtons() {
+            actionButtons.classList.remove('hidden');
+            nextBtn.classList.add('hidden');
+        }
+
+        // Hide action buttons and show next button
+        function showNextButton() {
+            actionButtons.classList.add('hidden');
+            nextBtn.classList.remove('hidden');
+        }
+
+        // Check if all gifts are found
+        function checkGameCompletion() {
+            return gameData.gifts.every(gift => gift.found);
+        }
+
+        // Move to next gift
+        function nextGift() {
+            gameData.currentGiftIndex++;
+            
+            if (gameData.currentGiftIndex < gameData.gifts.length) {
+                updateMissionText();
+                updateBackground();
+                showActionButtons();
+            } else {
+                // Game completed - STOP background music and play victory music
+                backgroundMusic.pause();
+                completionSound.play();
+                gameScreen.classList.add('hidden');
+                completionScreen.classList.remove('hidden');
+            }
+        }
+
+        // Event listeners
+        startBtn.addEventListener('click', () => {
+            startScreen.classList.add('hidden');
+            warningScreen.classList.remove('hidden');
+        });
+
+        readyBtn.addEventListener('click', () => {
+            warningScreen.classList.add('hidden');
+            gameScreen.classList.remove('hidden');
+            renderGiftList();
+            updateMissionText();
+            updateBackground();
+            showActionButtons();
+            
+            // Start background music when game actually begins
+            if (!gameData.musicPlaying) {
+                backgroundMusic.play().then(() => {
+                    gameData.musicPlaying = true;
+                    musicToggle.innerHTML = '🔊';
+                }).catch(error => {
+                    console.log("Audio play failed, need user interaction");
+                    musicToggle.innerHTML = '🔈';
+                });
+            }
+        });
+
+        yesBtn.addEventListener('click', () => {
+            gameData.gifts[gameData.currentGiftIndex].found = true;
+            renderGiftList();
+            yesSound.play();
+            showNextButton();
+        });
+
+        noBtn.addEventListener('click', () => {
+            noBtn.style.display = 'none';
+        });
+
+        nextBtn.addEventListener('click', nextGift);
+
+        restartBtn.addEventListener('click', () => {
+            // Reset game state
+            gameData.gifts.forEach(gift => gift.found = false);
+            gameData.currentGiftIndex = 0;
+            
+            completionScreen.classList.add('hidden');
+            gameScreen.classList.remove('hidden');
+            renderGiftList();
+            updateMissionText();
+            updateBackground();
+            showActionButtons();
+            
+            // Reset the no button
+            noBtn.style.display = 'block';
+            
+            // Restart background music
+            backgroundMusic.play();
+        });
+
+        musicToggle.addEventListener('click', () => {
+            if (gameData.musicPlaying) {
+                backgroundMusic.pause();
+                musicToggle.innerHTML = '🔈';
+            } else {
+                backgroundMusic.play();
+                musicToggle.innerHTML = '🔊';
+            }
+            gameData.musicPlaying = !gameData.musicPlaying;
+        });
+
+        // Initialize the game
+        renderGiftList();
+    </script>
+</body>
+</html>
